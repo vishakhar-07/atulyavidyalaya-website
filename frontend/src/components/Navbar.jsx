@@ -43,7 +43,7 @@ function Navbar() {
 
           <div className="logo-text">
             <h2>ATULYA</h2>
-            <span>VIDYALAY GOGAWA</span>
+            <span>VIDYALAYA GOGAWA</span>
           </div>
         </Link>
 
