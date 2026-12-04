@@ -13,7 +13,7 @@ import "./Footer.css";
 // Add your details here
 const developerName = "Vishakha Rathod"
 const developerEmail = "rvishakha901@gmail.com";
-const developerPhone = "8103191711";
+
 
 function Footer() {
   return (
@@ -27,7 +27,7 @@ function Footer() {
             </div>
             <div>
               <h2>ATULYA</h2>
-              <span>VIDYALAY GOGAWA</span>
+              <span>VIDYALAYA GOGAWA</span>
             </div>
           </Link>
 
@@ -62,7 +62,7 @@ function Footer() {
 
           <p>
             <Mail size={18} />
-            atulyavidhalaya@gmail.com
+           atulyasevafoundation@gmail.com
           </p>
 
           <p>
@@ -87,10 +87,7 @@ function Footer() {
       <Mail size={14} />
       rvishakha901@gmail.com    </a>
 
-    <a href="tel:9876543210">
-      <Phone size={14} />
-      8103191711
-    </a>
+    
   </div>
 </div>
 </footer>

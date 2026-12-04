@@ -4,10 +4,12 @@
   align-items: center;
   padding-top: 10px;
 
-  background: url("https://images.pexels.com/photos/12932686/pexels-photo-12932686.jpeg?_gl=1*mazpoo*_ga*MjAwNTk4NzU4OS4xNzQ3MDU3ODk2*_ga_8JE65Q40S6*czE3OTU3Njg3MjAkbzI5JGcxJHQxNzk1NzY4ODQ1JGo2MCRsMCRoMA..");
-
+  /* Compressed, appropriately sized hero image from Pexels */
+  background-color: #102b50;
+  background-image: url("https://images.pexels.com/photos/12932686/pexels-photo-12932686.jpeg?auto=compress&cs=tinysrgb&w=1920");
   background-position: center;
   background-size: cover;
+  background-repeat: no-repeat;
   padding: 65px 7%;
   overflow: hidden;
 }
@@ -115,7 +117,7 @@
 }
 
 .hero-info span {
-  color: #000408;
+  color: #ecf4fc;
   font-size: 13px;
 }
 
