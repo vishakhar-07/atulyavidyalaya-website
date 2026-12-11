@@ -937,3 +937,176 @@
     transition: none;
   }
 }
+
+/* =========================================
+   HERO READABILITY UPDATE
+   Is pure code ko Home.css ke BILKUL END me paste karo.
+   Purane hero styles ko delete karne ki zarurat nahi,
+   ye unhe override kar dega.
+========================================= */
+
+/* 1. Image ke upar dark overlay */
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 540px;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 22, 42, 0.92) 0%,
+    rgba(10, 22, 42, 0.75) 55%,
+    rgba(10, 22, 42, 0.6) 100%
+  );
+}
+
+/* 2. Text ko saaf aur readable banana */
+.hero-tag {
+  color: #e4bd64;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.hero h1 {
+  font-size: clamp(34px, 4.4vw, 54px);
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+}
+
+.hero h1 span {
+  color: #e4bd64;
+}
+
+.hero-content > p {
+  color: #eef2f7;
+  font-size: 17px;
+  line-height: 1.75;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.hero-buttons {
+  margin-bottom: 0;
+}
+
+/* 3. Leadership card: solid background, floating animation band */
+.leadership-message-card {
+  background: rgba(14, 28, 52, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  animation: none;
+}
+
+.message-text {
+  color: #f1f5f9;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.message-number {
+  color: #e2e8f0;
+}
+
+.message-school-name {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* 4. Stats strip: hero ke neeche white band */
+.hero-stats {
+  background: #ffffff;
+  border-top: 3px solid #e4bd64;
+  border-bottom: 1px solid #edf0f4;
+  padding: 0 7%;
+}
+
+.hero-stats-inner {
+  max-width: 1320px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.hero-stat {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 24px 22px;
+  border-right: 1px solid #edf0f4;
+}
+
+.hero-stat:last-child {
+  border-right: none;
+}
+
+.hero-stat-icon {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff5dc;
+  color: #bd902e;
+}
+
+.hero-stat h3 {
+  color: #102b50;
+  font-size: 19px;
+  margin-bottom: 3px;
+}
+
+.hero-stat span {
+  color: #687789;
+  font-size: 13px;
+}
+
+/* 5. Keyboard focus visible */
+.hero-primary-btn:focus-visible,
+.hero-secondary-btn:focus-visible,
+.message-arrows button:focus-visible,
+.message-dots button:focus-visible {
+  outline: 2px solid #e4bd64;
+  outline-offset: 3px;
+}
+
+/* 6. Responsive */
+@media (max-width: 750px) {
+  .hero-stats {
+    padding: 0 22px;
+  }
+
+  .hero-stats-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-stat {
+    border-right: none;
+    border-bottom: 1px solid #edf0f4;
+    padding: 18px 4px;
+  }
+
+  .hero-stat:last-child {
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 55px 22px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .hero-content > p {
+    font-size: 15px;
+  }
+
+  .hero::before {
+    background: rgba(10, 22, 42, 0.85);
+  }
+}

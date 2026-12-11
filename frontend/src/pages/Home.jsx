@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -11,6 +10,9 @@ import {
   ChevronLeft,
   ChevronRight,
   Quote,
+  CalendarDays,
+  School,
+  Languages,
 } from "lucide-react";
 
 import { useLanguage } from "../context/LanguageContext";
@@ -23,7 +25,7 @@ function Home() {
 
   const messages = [
     {
-      name: "Mr.Nilesh Rathod",
+      name: "Mr. Nilesh Rathod",
       role: language === "en" ? "Director" : "निदेशक",
       initials: "NR",
       message:
@@ -41,7 +43,7 @@ function Home() {
           : "प्रिय विद्यार्थियों, दयालु बनें, जिज्ञासु रहें और अनुशासन का पालन करें। शिक्षा केवल अंकों के बारे में नहीं, बल्कि एक अच्छा और जिम्मेदार इंसान बनने के बारे में है।",
     },
     {
-      name: "Mr. Santosh Soni ",
+      name: "Mr. Santosh Soni",
       role: language === "en" ? "Academic Head" : "शैक्षणिक प्रमुख",
       initials: "SS",
       message:
@@ -63,11 +65,11 @@ function Home() {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setActiveMessage((current) => (current + 1) % 3);
+      setActiveMessage((current) => (current + 1) % messages.length);
     }, 6000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [messages.length]);
 
   return (
     <main>
@@ -96,23 +98,6 @@ function Home() {
               <Link to="/about" className="hero-secondary-btn">
                 {t("discoverSchool")}
               </Link>
-            </div>
-
-            <div className="hero-info">
-              <div>
-                <h3>2023</h3>
-                <span>{t("established")}</span>
-              </div>
-
-              <div>
-                <h3>Play Group - 8</h3>
-                <span>{t("classes")}</span>
-              </div>
-
-              <div>
-                <h3>Hindi + English</h3>
-                <span>{t("medium")}</span>
-              </div>
             </div>
           </div>
 
@@ -145,7 +130,7 @@ function Home() {
 
                   <div className="message-number">
                     <strong>0{activeMessage + 1}</strong>
-                    <span> / 03</span>
+                    <span> / 0{messages.length}</span>
                   </div>
                 </div>
 
@@ -193,6 +178,35 @@ function Home() {
 
           </div>
 
+        </div>
+      </section>
+
+      {/* Hero Stats Strip (image ke upar se hata kar alag band me) */}
+      <section className="hero-stats">
+        <div className="hero-stats-inner">
+          <div className="hero-stat">
+            <div className="hero-stat-icon"><CalendarDays size={24} /></div>
+            <div>
+              <h3>2023</h3>
+              <span>{t("established")}</span>
+            </div>
+          </div>
+
+          <div className="hero-stat">
+            <div className="hero-stat-icon"><School size={24} /></div>
+            <div>
+              <h3>Play Group - 8</h3>
+              <span>{t("classes")}</span>
+            </div>
+          </div>
+
+          <div className="hero-stat">
+            <div className="hero-stat-icon"><Languages size={24} /></div>
+            <div>
+              <h3>Hindi + English</h3>
+              <span>{t("medium")}</span>
+            </div>
+          </div>
         </div>
       </section>
 
